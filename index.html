@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EventGO Creative</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Verdana, sans-serif;
+    background:#1A1A2E;
+    color:white;
+}
+
+/* SIDEBAR MENU */
+.sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:200px;
+    height:100%;
+    background:#3A0CA3;
+    padding-top:40px;
+}
+
+.sidebar h2{
+    text-align:center;
+    color:#B9FBC0;
+}
+
+.sidebar a{
+    display:block;
+    padding:12px;
+    text-decoration:none;
+    color:white;
+    text-align:center;
+    margin:10px;
+    border-radius:20px;
+    background:#CDB4DB;
+    color:#1A1A2E;
+    font-weight:bold;
+}
+
+.sidebar a:hover{
+    background:#B9FBC0;
+}
+
+/* MAIN CONTENT */
+.main{
+    margin-left:220px;
+    padding:30px;
+}
+
+/* HERO WITH SEARCH */
+.hero{
+    text-align:center;
+    padding:40px;
+}
+
+.search-box{
+    margin-top:20px;
+}
+
+.search-box input{
+    padding:10px;
+    border-radius:20px;
+    border:none;
+}
+
+.search-box button{
+    padding:10px 15px;
+    border:none;
+    border-radius:20px;
+    background:#B9FBC0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.search-result{
+    margin-top:10px;
+    color:#B9FBC0;
+}
+
+/* CIRCULAR CAROUSEL */
+.carousel{
+    margin-top:30px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+}
+
+.carousel img{
+    width:200px;
+    height:200px;
+    border-radius:50%;
+    object-fit:cover;
+    display:none;
+}
+
+.carousel img.active{
+    display:block;
+}
+
+/* TIMELINE EVENTS */
+.timeline{
+    margin-top:50px;
+}
+
+.timeline-item{
+    margin:40px 0;
+    padding:20px;
+    border-radius:15px;
+    width:60%;
+    background:#CDB4DB;
+    color:#1A1A2E;
+}
+
+.timeline-item:nth-child(even){
+    margin-left:auto;
+    background:#B9FBC0;
+}
+
+.timeline-item button{
+    margin-top:10px;
+    padding:8px 12px;
+    border:none;
+    background:#3A0CA3;
+    color:white;
+    cursor:pointer;
+}
+
+/* MODAL LOGIN */
+.modal{
+    display:none;
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+}
+
+.modal-content{
+    background:white;
+    color:#1A1A2E;
+    width:350px;
+    margin:100px auto;
+    padding:20px;
+    border-radius:10px;
+    text-align:center;
+}
+
+.tabs button{
+    padding:8px 15px;
+    margin:5px;
+    border:none;
+    background:#3A0CA3;
+    color:white;
+    cursor:pointer;
+}
+
+.form{
+    display:none;
+    margin-top:15px;
+}
+
+.form input{
+    display:block;
+    margin:10px auto;
+    padding:8px;
+    width:80%;
+}
+
+.form button{
+    padding:8px 15px;
+    border:none;
+    background:#B9FBC0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .sidebar{
+        position:relative;
+        width:100%;
+        height:auto;
+    }
+    .main{
+        margin-left:0;
+    }
+    .timeline-item{
+        width:100%;
+    }
+}
+</style>
+
+<script>
+/* SEARCH FUNCTION */
+function searchEvent(){
+    let date=document.getElementById("searchDate").value;
+    let result=document.getElementById("searchResult");
+
+    let dates=["2026-06-10","2026-07-15","2026-08-20"];
+
+    if(dates.includes(date)){
+        result.innerHTML="🎉 Event available on this date!";
+    }else{
+        result.innerHTML="❌ No events found.";
+    }
+}
+
+/* CAROUSEL */
+let slideIndex=0;
+function rotateSlides(){
+    let slides=document.querySelectorAll(".carousel img");
+    slides.forEach(s=>s.classList.remove("active"));
+    slideIndex++;
+    if(slideIndex>slides.length){slideIndex=1;}
+    slides[slideIndex-1].classList.add("active");
+    setTimeout(rotateSlides,2500);
+}
+window.onload=rotateSlides;
+
+/* MODAL */
+function openModal(){
+    document.getElementById("authModal").style.display="block";
+}
+function closeModal(){
+    document.getElementById("authModal").style.display="none";
+}
+
+/* TABS */
+function showTab(id){
+    document.getElementById("loginForm").style.display="none";
+    document.getElementById("signupForm").style.display="none";
+    document.getElementById(id).style.display="block";
+}
+
+/* VALIDATION (Different Error) */
+function validateLogin(){
+    let pass=document.getElementById("loginPass").value;
+    let error=document.getElementById("loginError");
+
+    // INTENTIONAL ERROR:
+    // Blocks passwords longer than 8 characters (wrong requirement)
+    if(pass.length>8){
+        error.innerHTML="Password too long!";
+        return false;
+    }
+
+    alert("Login Successful");
+    return false;
+}
+
+function validateSignup(){
+    let email=document.getElementById("signupEmail").value;
+    let error=document.getElementById("signupError");
+
+    // Incorrect validation: only checks length, not format
+    if(email.length<5){
+        error.innerHTML="Invalid Email";
+        return false;
+    }
+
+    alert("Signup Successful");
+    return false;
+}
+</script>
+
+</head>
+<body>
+
+<div class="sidebar">
+<h2>EventGO</h2>
+<a href="#">Home</a>
+<a href="#">Events</a>
+<a href="#" onclick="openModal()">Login</a>
+</div>
+
+<div class="main">
+
+<div class="hero">
+<h1>Discover Creative Events</h1>
+
+<div class="search-box">
+<input type="date" id="searchDate">
+<button onclick="searchEvent()">Search by Date</button>
+<div id="searchResult" class="search-result"></div>
+</div>
+
+<div class="carousel">
+<img src="https://picsum.photos/300?concert" class="active">
+<img src="https://picsum.photos/300?expo">
+<img src="https://picsum.photos/300?festival">
+</div>
+</div>
+
+<div class="timeline">
+<div class="timeline-item">
+<h3>Summer Festival</h3>
+<p>Date: 2026-06-10 | $45</p>
+<button>Book Now</button>
+</div>
+
+<div class="timeline-item">
+<h3>Business Leaders Expo</h3>
+<p>Date: 2026-07-15 | $35</p>
+<button>Book Now</button>
+</div>
+
+<div class="timeline-item">
+<h3>City Sports Marathon</h3>
+<p>Date: 2026-08-20 | $25</p>
+<button>Book Now</button>
+</div>
+</div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="authModal">
+<div class="modal-content">
+<h3>Member Access</h3>
+<button onclick="closeModal()">Close</button>
+
+<div class="tabs">
+<button onclick="showTab('loginForm')">Login</button>
+<button onclick="showTab('signupForm')">Sign Up</button>
+</div>
+
+<div id="loginForm" class="form" style="display:block;">
+<input type="email" placeholder="Email">
+<input type="password" id="loginPass" placeholder="Password">
+<div id="loginError" class="error"></div>
+<button onclick="validateLogin()">Login</button>
+</div>
+
+<div id="signupForm" class="form">
+<input type="text" placeholder="Full Name">
+<input type="email" id="signupEmail" placeholder="Email">
+<div id="signupError" class="error"></div>
+<button onclick="validateSignup()">Sign Up</button>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>
